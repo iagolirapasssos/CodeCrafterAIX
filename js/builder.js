@@ -198,6 +198,47 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   /**
+   * A new repository can take a few seconds before its git database answers,
+   * and an empty one has no git database at all. Add a first file only when
+   * the repository really has no branch.
+   */
+  async function ensureGitReady(gh, full) {
+    for (let i = 0; i < 10; i++) {
+      let branches = null;
+      try {
+        branches = await gh.req('GET', '/repos/' + full + '/branches?per_page=1');
+      } catch (e) {
+        if (!(e instanceof GitHubError) || (e.status !== 404 && e.status !== 409)) throw e;
+      }
+      if (branches && branches.length) return;
+      if (branches) {
+        try {
+          await gh.req('PUT', '/repos/' + full + '/contents/README.md', {
+            message: 'Start build repository',
+            content: utf8ToB64('# CodeCrafter AIX builds\n\nTemporary branches used to build extensions.\n'),
+          });
+        } catch (e) {
+          // 422 means the file appeared meanwhile, which is what we want.
+          if (!(e instanceof GitHubError) || e.status !== 422) throw e;
+        }
+      }
+      await sleep(1500);
+    }
+  }
+
+  /** Retries a request while a new repository is still being prepared. */
+  async function retryNew(fn) {
+    for (let i = 0; ; i++) {
+      try {
+        return await fn();
+      } catch (e) {
+        if (i >= 6 || !(e instanceof GitHubError) || (e.status !== 409 && e.status !== 404)) throw e;
+        await sleep(1500);
+      }
+    }
+  }
+
+  /**
    * Runs a whole build. opts: {token, repo (optional "owner/name"), files, onStep(key, info), signal}
    * Resolves to {ok, log, aix: {name, bytes} | null, runUrl}
    */
@@ -227,13 +268,7 @@
       }
       await sleep(2500);
     }
-    if (repo.size === 0) {
-      // An empty repository has no git database yet: add a first file.
-      await gh.req('PUT', '/repos/' + full + '/contents/README.md', {
-        message: 'Start build repository', content: utf8ToB64('# CodeCrafter AIX builds\n\nTemporary branches used to build extensions.\n'),
-      });
-      await sleep(1500);
-    }
+    await ensureGitReady(gh, full);
 
     step('upload');
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -241,13 +276,13 @@
     for (const f of opts.files) {
       if (cancelled()) throw new Error('cancelled');
       if (f.base64 != null) {
-        const blob = await gh.req('POST', '/repos/' + full + '/git/blobs', { content: f.base64, encoding: 'base64' });
+        const blob = await retryNew(() => gh.req('POST', '/repos/' + full + '/git/blobs', { content: f.base64, encoding: 'base64' }));
         tree.push({ path: 'project/' + f.path, mode: '100644', type: 'blob', sha: blob.sha });
       } else {
         tree.push({ path: 'project/' + f.path, mode: '100644', type: 'blob', content: f.text });
       }
     }
-    const t = await gh.req('POST', '/repos/' + full + '/git/trees', { tree });
+    const t = await retryNew(() => gh.req('POST', '/repos/' + full + '/git/trees', { tree }));
     const commit = await gh.req('POST', '/repos/' + full + '/git/commits', { message: 'Build ' + id, tree: t.sha, parents: [] });
     const branch = 'build/' + id;
     await gh.req('POST', '/repos/' + full + '/git/refs', { ref: 'refs/heads/' + branch, sha: commit.sha });
