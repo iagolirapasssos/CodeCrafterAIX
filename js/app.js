@@ -211,9 +211,18 @@
   function highlightPlain(path, text) {
     if (/\.java$/.test(path)) return highlightJava(text);
     if (/\.(xml)$/.test(path)) {
-      return esc(text).replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="co">$1</span>')
-        .replace(/(&lt;\/?)([\w:.-]+)/g, '$1<span class="kw">$2</span>')
-        .replace(/([\w:.-]+)=(&quot;|")([^"]*)"/g, '<span class="ty">$1</span>=<span class="st">"$3"</span>');
+      const re = /(<!--[\s\S]*?-->)|(<\/?)([\w:.-]+)|([\w:.-]+)(=)("[^"]*")/g;
+      let out = '';
+      let last = 0;
+      let m;
+      while ((m = re.exec(text))) {
+        out += esc(text.slice(last, m.index));
+        if (m[1]) out += '<span class="co">' + esc(m[1]) + '</span>';
+        else if (m[3]) out += esc(m[2]) + '<span class="kw">' + esc(m[3]) + '</span>';
+        else out += '<span class="ty">' + esc(m[4]) + '</span>=<span class="st">' + esc(m[6]) + '</span>';
+        last = re.lastIndex;
+      }
+      return out + esc(text.slice(last));
     }
     if (/\.(yml|yaml|pro)$/.test(path)) {
       return esc(text).split('\n').map((l) => {

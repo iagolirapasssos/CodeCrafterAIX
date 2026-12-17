@@ -26,6 +26,8 @@
     copy: { pt: 'Copiar', en: 'Copy', es: 'Copiar' },
     copied: { pt: 'Copiado', en: 'Copied', es: 'Copiado' },
     clean_up: { pt: 'Organizar blocos', en: 'Tidy up blocks', es: 'Ordenar bloques' },
+    donate: { pt: 'Doar', en: 'Donate', es: 'Donar' },
+    donate_hint: { pt: 'Apoie o CodeCrafter AIX com uma doação', en: 'Support CodeCrafter AIX with a donation', es: 'Apoya CodeCrafter AIX con una donación' },
     github: { pt: 'Código no GitHub', en: 'Source on GitHub', es: 'Código en GitHub' },
     tab_java: { pt: 'Java', en: 'Java', es: 'Java' },
     tab_files: { pt: 'Estrutura', en: 'Structure', es: 'Estructura' },

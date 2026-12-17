@@ -6,6 +6,10 @@ in **GitHub Actions**, so you need no server and nothing installed on your compu
 
 Open it: https://iagolirapasssos.github.io/CodeCrafterAIX/
 
+[![Donate](https://img.shields.io/badge/Donate-Stripe-db2777?style=for-the-badge&logo=stripe&logoColor=white)](https://buy.stripe.com/14A8wO2Efb9teHd2JK04802)
+
+If CodeCrafter AIX helps you, you can support it with a [donation](https://buy.stripe.com/14A8wO2Efb9teHd2JK04802).
+
 ## What is new in version 2
 
 - A new interface with a light and a dark theme, icons from Google Material Symbols and a resizable code panel.
