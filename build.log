@@ -1,0 +1,43 @@
+- Initializing build ✓    ... (0.00s)
+- Syncing dependencies ✓    ... (0.00s)
+┌ Syncing dev-dependencies
+│ info  Downloading App Inventor runtime v206...
+│ info  Resolving 6 artifacts...
+│ info  Downloading resolved artifacts...
+│ info  Downloading the resources of App Inventor's AndroidX...
+└ ✓    ... (7.74s)
+┌ Syncing project dependencies
+│ info  Resolving 0 artifacts...
+│ info  Downloading resolved artifacts...
+└ ✓    ... (0.00s)
+- Adding resolved dependencies to your IDE's lib index ✓    ... (0.00s)
+┌ Compiling sources
+│ info  Picked 1 source file
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/stopwatch/Stopwatch.java:30: Function has no description.
+│           public void Start() {
+│                       ^
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/stopwatch/Stopwatch.java:38: Function has no description.
+│           public void Stop() {
+│                       ^
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/stopwatch/Stopwatch.java:46: Function has no description.
+│           public void Reset() {
+│                       ^
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/stopwatch/Stopwatch.java:52: Property has no description.
+│           public long ElapsedMillis() {
+│                       ^
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/stopwatch/Stopwatch.java:57: Property has no description.
+│           public boolean Running() {
+│                          ^
+│       5 warnings
+└ ✓    ... (1.99s)
+- Processing ✓    ... (0.00s)
+- Packaging libraries ✓    ... (0.00s)
+- Desugaring Java 8+ language features ✓    ... (0.80s)
+- Generating DEX bytecode ✓    ... (1.40s)
+┌ Packaging the extension
+│ info  No Swift code in ios/, so this extension works on Android only. Run `capforge ios` to start the iOS code.
+│ info  Generated AIX file at /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/out/com.example.stopwatch.aix
+│ info  Generated docs at /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/out/com.example.stopwatch.md
+└ ✓    ... (0.00s)
+
+• BUILD SUCCESSFUL (took 11.94s)
