@@ -1,155 +1,102 @@
-## CodeCrafter AIX - Blockly Extension Builder for MIT App Inventor
+# CodeCrafter AIX
 
-### Welcome to the CodeCrafter AIX!
-This repository offers an interactive IDE for creating Java extensions for MIT App Inventor using a drag-and-drop interface powered by Blockly ([Website](https://iagolirapasssos.github.io/CodeCrafterAIX/)). It provides tools to generate Java code from visual blocks, making it suitable for both beginners and advanced developers.
+Create extensions for **MIT App Inventor** (and Kodular, Niotron, Android Builder) with blocks, right in the browser.
+CodeCrafter AIX turns blocks into clean Java, shows the whole **CapForge CLI** project, and builds the `.aix` file
+in **GitHub Actions**, so you need no server and nothing installed on your computer.
 
----
+Open it: https://iagolirapasssos.github.io/CodeCrafterAIX/
 
-### Key Features:
-1. **Drag-and-Drop Interface**: Build extensions visually using Blockly blocks.
-2. **Code Generation**: Automatically generate Java code from designed blocks.
-3. **Custom Blocks**: Create and use custom blocks for extension-specific logic.
-4. **Theming and Translation**: Supports multiple themes and languages.
-5. **Save and Load**: Save your projects and reload them anytime.
+## What is new in version 2
 
----
+- A new interface with a light and a dark theme, icons from Google Material Symbols and a resizable code panel.
+- Blockly 13, kept inside the repository (`vendor/blockly`), so the editor works offline after the first load.
+- A new Java generator: functions, events, designer properties, getters, helper classes, constructors,
+  try/catch, switch, loops, background threads, the UI thread, timers, lists, dictionaries, colors and raw Java.
+- 42 ready-made examples, from "Hello, world" to HTTP requests, JSON, weather, sharing, storage and timers.
+  Every example compiles with CapForge CLI.
+- Builds with [CapForge CLI](https://github.com/iagolirapasssos/capforge-cli), which replaces Fast CLI.
+- Portuguese, English and Spanish.
+- The old Python and Node servers are gone. The editor is a static site.
 
-## Prerequisites
+## How the build works without a server
 
-- **Java Runtime**:
-  - Install the latest Java JDK for your operating system.
-  - Ensure `java` is available in your PATH.
+1. You give the editor a GitHub token once. It stays in your browser and is sent only to `api.github.com`.
+2. The editor creates a private repository in your account called `codecrafter-builds` (you can choose another name).
+3. It uploads the CapForge project to a temporary branch `build/<id>`, together with a small workflow.
+4. The workflow uses `iagolirapasssos/capforge-cli@v1` and runs `capforge build`.
+5. The `.aix` file and the build log go to a branch `result/<id>`. The editor downloads them and then deletes both branches.
 
-- **Fast CLI**:
-  - Download Fast CLI from [Fast CLI GitHub](https://github.com/jewelshkjony/fast-cli).
-  - Place the `fast.jar` in the following directory:
-    - **Linux/MacOS**: `~/.local/share/Fast/fast.jar`
-    - **Windows**: `%USERPROFILE%\.local\share\Fast\fast.jar`
+The build usually takes under a minute. You can follow it live in the Build tab, or open the run on GitHub.
 
-- **Python**:
-  - Python 3.8+ is required to run the Flask server.
+### Token
 
-- **SSL Certificates**:
-  - Generate `localhost.crt` and `localhost.key` in the same directory as `server.py` or `server.js`.
+Create a **fine-grained token** at https://github.com/settings/personal-access-tokens/new with access to
+**All repositories** (so the editor can create the build repository) and these permissions, all **Read and write**:
 
----
+- Administration (only needed the first time, to create the repository)
+- Contents
+- Actions
+- Workflows
 
-## Setup Instructions
+A classic token with the `repo` and `workflow` scopes also works.
 
-### 1. Clone the Repository
-git clone https://github.com/iagolirapasssos/CodeCrafterAIX.git
-cd Blockly-Extension-Builder-for-MIT-App-Inventor
+By default the token is kept only until you close the tab. Tick "Remember in this browser" to keep it.
 
----
+### Building on your own computer
 
-### Instructions for Developers
+Use "Download CapForge project (.zip)", unzip it and run:
 
-#### 1. **Setting Up the Project**
-   - Clone the repository:
-     
-bash
-     git clone https://github.com/iagolirapasssos/CodeCrafterAIX.git
-
-   - Open index.html in your browser to start using the IDE.
-
-#### 2. **Custom Blocks for Extensions**
-The IDE supports predefined and custom blocks to generate Java code for:
-   - **Properties**
-   - **Methods**
-   - **Events**
-   - **Control Structures**
-   - **Math Operations**
-   - **Logic**
-   - **Text Manipulation**
-   - **Dictionaries and Lists**
-   - **Colors**
-
-#### 3. **Supported Blocks and Code Generators**
-##### **Example Block**: Creating a Property ([See Docs](https://blockly-demo.appspot.com/static/demos/blockfactory/index.html) and [new doc](https://google.github.io/blockly-samples/examples/developer-tools/index.html))
-
-```javascript
-Blockly.Blocks['property_declaration'] = {
-    init: function() {
-        this.appendDummyInput()
-            .appendField(new Blockly.FieldTextInput("myProperty"), "PROPERTY_NAME")
-            .appendField("type")
-            .appendField(new Blockly.FieldDropdown([
-                ["String", "String"],
-                ["int", "int"],
-                ["boolean", "boolean"],
-                ["double", "double"]
-            ]), "TYPE");
-        this.appendStatementInput("PROPERTY_SETTER")
-            .setCheck(null)
-            .appendField("Setter");
-        this.appendStatementInput("PROPERTY_GETTER")
-            .setCheck(null)
-            .appendField("Getter");
-        this.setPreviousStatement(true, null);
-        this.setNextStatement(true, null);
-        this.setColour(160);
-        this.setTooltip("Declares a property");
-    }
-};
+```
+capforge build
 ```
 
-**Generated Code**:
-```java
-private String myProperty;
+The `.aix` file appears in `out/`.
 
-public void setMyProperty(String value) {
-    this.myProperty = value;
-}
+## Project structure
 
-public String getMyProperty() {
-    return this.myProperty;
-}
+The project the editor makes is a normal CapForge CLI project:
+
+```
+MyExtension/
+├── capforge.yml              # version, min_sdk, dependencies...
+├── README.md
+├── assets/
+│   └── icon.png
+├── deps/                     # local .jar or .aar libraries
+└── src/
+    ├── AndroidManifest.xml   # permissions and <application> entries
+    ├── proguard-rules.pro
+    └── com/example/myextension/
+        └── MyExtension.java
 ```
 
----
+Projects that still use `rush.yml` can be opened too. The zip also contains a `.ccaix` file, which is the
+editor's own project file with all the blocks.
 
-#### 4. **How to Contribute**
-We are actively looking for:
-- **Frontend Developers**: Enhance the UI/UX, add new themes, and improve drag-and-drop functionalities.
-- **Backend Developers**: Integrate with Fast CLI for seamless code compilation and manage cloud storage for user projects.
-- **Designers**: Create modern, intuitive designs and block themes.
+## Running locally
 
-**Contributing Guide**:
-1. Fork the repository.
-2. Create a branch:
-   
-```bash
-   git checkout -b feature-name
+The editor is a static site. Serve the folder with any web server, for example:
+
 ```
-3. Make changes and commit:
-   
-```bash
-   git commit -m "Added new feature"
+python3 -m http.server 8080
 ```
-4. Push to your branch:
-   
-```bash
-   git push origin feature-name
-```
-5. Open a pull request.
 
----
+and open http://localhost:8080.
 
-#### 5. **Learning Java with Blocks**
-This project is ideal for beginners who want to learn Java by experimenting with visual programming:
-- Start with simple math or logic blocks.
-- Gradually build your first Java methods and classes.
-- Explore the generated Java code to understand its structure and syntax.
+## Files
 
----
-
-#### 6. **Call for Contributors**
-Join us in enhancing this project to empower developers worldwide. Whether you're a beginner or an experienced programmer, your contributions will make a difference!
-
-- [Submit Issues](https://github.com/iagolirapasssos/Blockly-Extension-Builder-for-MIT-App-Inventor/issues) for bugs or feature requests.
-- [Telegram Group](https://t.me/+BnKWdasvIuE5N2Y5) for brainstorming and sharing ideas.
-
----
+- `index.html`: the page.
+- `css/app.css`: the design, with the light and dark themes.
+- `js/blocks.js`: all extension and Java blocks and their code.
+- `js/java-generator.js`: turns the workspace into Java files.
+- `js/toolbox.js`: the block categories.
+- `js/examples.js` and `js/example-builder.js`: the examples.
+- `js/builder.js`: the CapForge project files and the GitHub Actions build.
+- `js/i18n.js`: interface text in Portuguese, English and Spanish.
+- `js/app.js`: the application.
 
 ## License
-This project is licensed under the MIT License. See the LICENSE file for more details.
+
+MIT. See [LICENSE](LICENSE). Blockly and JSZip keep their own licenses in `vendor/`.
+
+Made by Francisco Iago Lira Passos.
