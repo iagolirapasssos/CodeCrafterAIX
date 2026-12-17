@@ -547,3 +547,7 @@ a { color: var(--primary); }
 .btn.donate .ms { font-size: 20px; }
 @media (max-width: 1180px) { .btn.donate .label { display: inline; } }
 @media (max-width: 860px) { .btn.donate .label { display: none; } .btn.donate { width: 36px; padding: 0; } }
+.btn.studio { text-decoration: none; }
+.btn.studio .ms { font-size: 20px; }
+@media (max-width: 1080px) { .btn.studio .label { display: none; } .btn.studio { width: 36px; padding: 0; } }
+@media (max-width: 860px) { .btn.studio { display: none; } }

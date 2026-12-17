@@ -28,6 +28,8 @@
     clean_up: { pt: 'Organizar blocos', en: 'Tidy up blocks', es: 'Ordenar bloques' },
     donate: { pt: 'Doar', en: 'Donate', es: 'Donar' },
     donate_hint: { pt: 'Apoie o CodeCrafter AIX com uma doação', en: 'Support CodeCrafter AIX with a donation', es: 'Apoya CodeCrafter AIX con una donación' },
+    studio: { pt: 'CapForge Studio', en: 'CapForge Studio', es: 'CapForge Studio' },
+    studio_hint: { pt: 'Editor no estilo do MIT App Inventor, com estrutura moderna', en: 'Editor in the style of MIT App Inventor, with a modern structure', es: 'Editor al estilo de MIT App Inventor, con estructura moderna' },
     github: { pt: 'Código no GitHub', en: 'Source on GitHub', es: 'Código en GitHub' },
     tab_java: { pt: 'Java', en: 'Java', es: 'Java' },
     tab_files: { pt: 'Estrutura', en: 'Structure', es: 'Estructura' },

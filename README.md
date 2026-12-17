@@ -20,6 +20,9 @@ Android Builder). You build the extension with drag-and-drop blocks powered by B
 them into clean Java, and **CapForge CLI** compiles the `.aix` file in GitHub Actions.
 You need no server and nothing installed on your computer. It suits both beginners and advanced developers.
 
+> **Also try [CapForge Studio](https://iagolirapasssos.github.io/capforge-studio/):** an extension editor based on
+> MIT App Inventor, with a modern structure.
+
 ## Key features
 
 - **Drag-and-drop blocks:** build functions, events, designer properties, helper classes and more with Blockly 13.
@@ -179,6 +182,13 @@ Then open http://localhost:8080.
 | `js/builder.js` | The CapForge project and the GitHub Actions build |
 | `js/i18n.js` | Interface text in Portuguese, English and Spanish |
 | `js/app.js` | The application |
+
+## Related projects
+
+- **[CapForge Studio](https://iagolirapasssos.github.io/capforge-studio/):** an extension editor based on MIT App
+  Inventor, with a modern structure.
+- **[CapForge CLI](https://github.com/iagolirapasssos/capforge-cli):** the command-line tool that compiles the `.aix`
+  in GitHub Actions.
 
 ## How to contribute
 
