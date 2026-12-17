@@ -216,10 +216,15 @@
     if (!repo) {
       const [owner, name] = full.split('/');
       const path = owner.toLowerCase() === user.login.toLowerCase() ? '/user/repos' : '/orgs/' + owner + '/repos';
-      repo = await gh.req('POST', path, {
-        name, private: true, auto_init: true,
-        description: 'Builds of App Inventor extensions made with CodeCrafter AIX',
-      });
+      try {
+        repo = await gh.req('POST', path, {
+          name, private: true, auto_init: true,
+          description: 'Builds of App Inventor extensions made with CodeCrafter AIX',
+        });
+      } catch (e) {
+        if (e instanceof GitHubError) e.repo = name;
+        throw e;
+      }
       await sleep(2500);
     }
     if (repo.size === 0) {

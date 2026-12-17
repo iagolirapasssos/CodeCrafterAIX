@@ -52,16 +52,20 @@ A build usually takes under a minute. You can follow each step in the **Build** 
 
 ### Creating the token
 
-Create a **fine-grained token** at https://github.com/settings/personal-access-tokens/new with access to
-**All repositories** and **Read and write** on:
+The easiest way is a **classic token** with the `repo` and `workflow` scopes. This link opens the form with both
+already ticked: https://github.com/settings/tokens/new?scopes=repo,workflow&description=CodeCrafter%20AIX
+
+You can also use a **fine-grained token**. It needs access to **All repositories** (a token limited to selected
+repositories cannot create the build repository) and **Read and write** on:
 
 - Administration (only the first time, to create the build repository)
 - Contents
 - Actions
 - Workflows
 
-A classic token with the `repo` and `workflow` scopes also works. The token is kept only until you close the tab,
-unless you tick **Remember in this browser**.
+If your token cannot create repositories, create an empty private repository called `codecrafter-builds`
+yourself and build again. The token is kept only until you close the tab, unless you tick
+**Remember in this browser**.
 
 ### Building on your own computer
 

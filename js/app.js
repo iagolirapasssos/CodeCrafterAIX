@@ -698,6 +698,8 @@
   function errorMessage(e) {
     if (e instanceof CC_BUILDER.GitHubError) {
       if (e.status === 401) return t('err_401');
+      if (e.status === 422 && /\/(user|orgs\/[^/]+)\/repos$/.test(e.path)) return t('err_repo_hidden', { repo: e.repo || 'codecrafter-builds' });
+      if ((e.status === 403 || e.status === 404) && /\/(user|orgs\/[^/]+)\/repos$/.test(e.path)) return t('err_create_repo', { repo: e.repo || 'codecrafter-builds' }) + ' (' + e.message + ')';
       if (e.status === 403 || e.status === 404) return t('err_403', { path: e.path.split('?')[0] }) + ' (' + e.message + ')';
       return e.message;
     }
