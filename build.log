@@ -1,0 +1,40 @@
+- Initializing build ✓    ... (0.00s)
+- Syncing dependencies ✓    ... (0.00s)
+┌ Syncing dev-dependencies
+│ info  Downloading App Inventor runtime v206...
+│ info  Resolving 6 artifacts...
+│ info  Downloading resolved artifacts...
+│ info  Downloading the resources of App Inventor's AndroidX...
+└ ✓    ... (9.59s)
+┌ Syncing project dependencies
+│ info  Resolving 0 artifacts...
+│ info  Downloading resolved artifacts...
+└ ✓    ... (0.00s)
+- Adding resolved dependencies to your IDE's lib index ✓    ... (0.00s)
+┌ Compiling sources
+│ info  Picked 1 source file
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/texttools/TextTools.java:22: Function has no description.
+│           public String Reverse(String text) {
+│                         ^
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/texttools/TextTools.java:27: Function has no description.
+│           public String Upper(String text) {
+│                         ^
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/texttools/TextTools.java:32: Function has no description.
+│           public String TitleCase(String text) {
+│                         ^
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/texttools/TextTools.java:43: Function has no description.
+│           public String Replace(String text, String find, String replacement) {
+│                         ^
+│       4 warnings
+└ ✓    ... (2.61s)
+- Processing ✓    ... (0.00s)
+- Packaging libraries ✓    ... (0.00s)
+- Desugaring Java 8+ language features ✓    ... (0.70s)
+- Generating DEX bytecode ✓    ... (1.25s)
+┌ Packaging the extension
+│ info  No Swift code in ios/, so this extension works on Android only. Run `capforge ios` to start the iOS code.
+│ info  Generated AIX file at /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/out/com.example.texttools.aix
+│ info  Generated docs at /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/out/com.example.texttools.md
+└ ✓    ... (0.00s)
+
+• BUILD SUCCESSFUL (took 14.15s)
