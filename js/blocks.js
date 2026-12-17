@@ -16,7 +16,7 @@
 
   function L(o) {
     if (typeof o === 'string') return o;
-    const lang = root.CC_LANG || 'pt';
+    const lang = root.CC_LANG || 'en';
     return o[lang] || o.en;
   }
   root.CC_L = L;

@@ -145,7 +145,7 @@
   };
 
   function t(key, vars) {
-    const lang = root.CC_LANG || 'pt';
+    const lang = root.CC_LANG || 'en';
     const e = S[key];
     let s = e ? (e[lang] || e.en || key) : key;
     if (vars) Object.keys(vars).forEach((k) => { s = s.split('{' + k + '}').join(String(vars[k])); });

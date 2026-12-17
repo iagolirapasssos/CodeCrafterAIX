@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@
       var t = localStorage.getItem('cc.theme');
       if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
-      var l = localStorage.getItem('cc.lang') || ((navigator.language || 'pt').slice(0, 2));
+      var l = localStorage.getItem('cc.lang') || 'en';
       if (['pt', 'en', 'es'].indexOf(l) < 0) l = 'en';
       window.CC_LANG = l;
       document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;

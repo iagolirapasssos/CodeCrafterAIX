@@ -31,7 +31,7 @@ You need no server and nothing installed on your computer. It suits both beginne
 - **42 examples:** from "Hello, world" to HTTP requests, JSON, weather, timers, storage and sharing.
 - **The whole project in view:** `capforge.yml`, `AndroidManifest.xml`, ProGuard rules, icon and dependencies.
 - **Light and dark themes,** with icons from Google Material Symbols.
-- **Portuguese, English and Spanish.**
+- **English by default, plus Portuguese and Spanish** (choose in the menu).
 - **Save and load:** projects are saved in the browser, and you can download them as `.ccaix` or as a CapForge `.zip`.
 
 ## Getting started
