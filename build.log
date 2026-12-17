@@ -1,0 +1,40 @@
+- Initializing build ✓    ... (0.00s)
+- Syncing dependencies ✓    ... (0.00s)
+┌ Syncing dev-dependencies
+│ info  Downloading App Inventor runtime v206...
+│ info  Resolving 6 artifacts...
+│ info  Downloading resolved artifacts...
+│ info  Downloading the resources of App Inventor's AndroidX...
+└ ✓    ... (7.80s)
+┌ Syncing project dependencies
+│ info  Resolving 0 artifacts...
+│ info  Downloading resolved artifacts...
+└ ✓    ... (0.00s)
+- Adding resolved dependencies to your IDE's lib index ✓    ... (0.00s)
+┌ Compiling sources
+│ info  Picked 1 source file
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/units/Units.java:24: Function has no description.
+│           public double KmToMiles(double km) {
+│                         ^
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/units/Units.java:29: Function has no description.
+│           public double MilesToKm(double miles) {
+│                         ^
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/units/Units.java:34: Function has no description.
+│           public double KgToPounds(double kg) {
+│                         ^
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/units/Units.java:39: Function has no description.
+│           public double PoundsToKg(double pounds) {
+│                         ^
+│       4 warnings
+└ ✓    ... (3.61s)
+- Processing ✓    ... (0.00s)
+- Packaging libraries ✓    ... (0.00s)
+- Desugaring Java 8+ language features ✓    ... (0.60s)
+- Generating DEX bytecode ✓    ... (0.97s)
+┌ Packaging the extension
+│ info  No Swift code in ios/, so this extension works on Android only. Run `capforge ios` to start the iOS code.
+│ info  Generated AIX file at /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/out/com.example.units.aix
+│ info  Generated docs at /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/out/com.example.units.md
+└ ✓    ... (0.00s)
+
+• BUILD SUCCESSFUL (took 12.99s)
