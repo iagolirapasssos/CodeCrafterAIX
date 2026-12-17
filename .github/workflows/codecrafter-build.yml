@@ -1,0 +1,38 @@
+name: CodeCrafter AIX build
+on:
+  push:
+    branches: ['build/**']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install CapForge CLI
+        uses: iagolirapasssos/capforge-cli@v1
+      - name: Build extension
+        id: build
+        working-directory: project
+        env:
+          NO_COLOR: '1'
+        run: |
+          set -o pipefail
+          capforge build 2>&1 | tee ../build.log
+      - name: Save result
+        if: always()
+        env:
+          OUTCOME: ${{ steps.build.outcome }}
+          BRANCH: ${{ github.ref_name }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/result
+          cp build.log /tmp/result/ 2>/dev/null || echo "No build log" > /tmp/result/build.log
+          cp project/out/*.aix /tmp/result/ 2>/dev/null || true
+          echo "$OUTCOME" > /tmp/result/status.txt
+          cd /tmp/result
+          git init -q
+          git add -A
+          git -c user.name=codecrafter -c user.email=codecrafter@users.noreply.github.com commit -qm "Build result"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/result/${BRANCH#build/}"
