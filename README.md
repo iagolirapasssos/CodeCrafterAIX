@@ -121,6 +121,8 @@ public class Greeter extends AndroidNonvisibleComponent {
         this.propPersonName = value;
     }
 
+    // The Excited property (propExcited) is made the same way.
+
     @SimpleFunction(description = "Greets PersonName.")
     public String Greet() {
         String message = "Hello, " + propPersonName;
