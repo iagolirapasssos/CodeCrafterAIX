@@ -1,0 +1,34 @@
+- Initializing build ✓    ... (0.00s)
+- Syncing dependencies ✓    ... (0.00s)
+┌ Syncing dev-dependencies
+│ info  Downloading App Inventor runtime v206...
+│ info  Resolving 6 artifacts...
+│ info  Downloading resolved artifacts...
+│ info  Downloading the resources of App Inventor's AndroidX...
+└ ✓    ... (7.34s)
+┌ Syncing project dependencies
+│ info  Resolving 0 artifacts...
+│ info  Downloading resolved artifacts...
+└ ✓    ... (0.00s)
+- Adding resolved dependencies to your IDE's lib index ✓    ... (0.00s)
+┌ Compiling sources
+│ info  Picked 1 source file
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/storage/Storage.java:24: Function has no description.
+│           public void Save(String key, String value) {
+│                       ^
+│ warn  /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/src/com/example/storage/Storage.java:30: Function has no description.
+│           public String Load(String key, String fallback) {
+│                         ^
+│       2 warnings
+└ ✓    ... (2.66s)
+- Processing ✓    ... (0.00s)
+- Packaging libraries ✓    ... (0.00s)
+- Desugaring Java 8+ language features ✓    ... (0.63s)
+- Generating DEX bytecode ✓    ... (1.08s)
+┌ Packaging the extension
+│ info  No Swift code in ios/, so this extension works on Android only. Run `capforge ios` to start the iOS code.
+│ info  Generated AIX file at /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/out/com.example.storage.aix
+│ info  Generated docs at /home/runner/work/CodeCrafterAIX/CodeCrafterAIX/project/out/com.example.storage.md
+└ ✓    ... (0.00s)
+
+• BUILD SUCCESSFUL (took 11.72s)
